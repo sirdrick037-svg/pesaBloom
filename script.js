@@ -169,6 +169,8 @@ function displayExpenses() {
 
         expenseList.appendChild(row);
     });
+
+    updateSummary();
 }
 
 // Add a new expense

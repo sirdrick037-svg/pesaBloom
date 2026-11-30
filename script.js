@@ -150,7 +150,7 @@ function displayExpenses() {
     return;
 }
 
-    expenses.forEach(function(expense) {
+    visibleExpenses.forEach(function(expense) {
         const row = document.createElement("tr");
 
         const descriptionCell = document.createElement("td");

@@ -128,21 +128,21 @@ function displayExpenses() {
     const selectedDate = dateFilter.value;
 
     const visibleExpenses = selectedDate
-        ? expenses.filter(function(expense) {
-            const parts = expense.date.split("/");
-            const expenseDate = new Date(
-                Number(parts[2]),
-                Number(parts[0]) - 1,
-                Number(parts[1])
-            );
+    ? expenses.filter(function(expense) {
+        const parts = expense.date.split("/");
+        const expenseDate = new Date(
+            Number(parts[2]),
+            Number(parts[0]) - 1,
+            Number(parts[1])
+        );
 
-            const year = expenseDate.getFullYear();
-            const month = String(expenseDate.getMonth() + 1).padStart(2, "0");
-            const day = String(expenseDate.getDate()).padStart(2, "0");
+        const year = expenseDate.getFullYear();
+        const month = String(expenseDate.getMonth() + 1).padStart(2, "0");
+        const day = String(expenseDate.getDate()).padStart(2, "0");
 
-            return `${year}-${month}-${day}` === selectedDate;
-        })
-        : expenses;
+        return `${year}-${month}-${day}` === selectedDate;
+    })
+    : expenses;
 
     if (visibleExpenses.length === 0) {
     const row = document.createElement("tr");

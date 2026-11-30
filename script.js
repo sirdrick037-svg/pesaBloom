@@ -46,6 +46,65 @@ function updateSummary() {
     document.getElementById("top-category").textContent = topCategory;
 }
 
+function updateInsights() {
+    const breakdown = document.getElementById("category-breakdown");
+
+    breakdown.innerHTML = "";
+
+    if (expenses.length === 0) {
+        breakdown.textContent = "Your spending breakdown will appear here.";
+        return;
+    }
+
+    const categoryTotals = {};
+
+    expenses.forEach(function(expense) {
+        categoryTotals[expense.category] =
+            (categoryTotals[expense.category] || 0) + expense.amount;
+    });
+
+    const totalSpending = expenses.reduce(function(total, expense) {
+        return total + expense.amount;
+    }, 0);
+
+    Object.entries(categoryTotals).forEach(function([category, amount]) {
+        const percentage = (amount / totalSpending) * 100;
+
+        const item = document.createElement("div");
+        item.className = "insight-item";
+
+        const heading = document.createElement("div");
+        heading.className = "insight-heading";
+
+        const categoryName = document.createElement("span");
+        categoryName.textContent = category;
+
+        const categoryAmount = document.createElement("strong");
+        categoryAmount.textContent =
+            "KSh " + amount.toFixed(2);
+
+        heading.append(categoryName, categoryAmount);
+
+        const progress = document.createElement("div");
+        progress.className = "progress-track";
+
+        const bar = document.createElement("div");
+        bar.className = "progress-fill";
+        bar.style.width = percentage + "%";
+
+        progress.appendChild(bar);
+
+        const percentageText = document.createElement("small");
+        percentageText.textContent = percentage.toFixed(1) + "% of spending";
+
+        item.append(heading, progress, percentageText);
+
+        breakdown.appendChild(item);
+    });
+}
+
+
+
 function saveExpenses() {
     localStorage.setItem("pesaBloomExpenses", JSON.stringify(expenses));
 }

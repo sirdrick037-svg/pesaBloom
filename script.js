@@ -123,6 +123,7 @@ function displayExpenses() {
     expenseList.appendChild(row);
 
     updateSummary();
+    updateInsights();
     return;
 }
 

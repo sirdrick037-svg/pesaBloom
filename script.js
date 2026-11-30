@@ -231,6 +231,7 @@ function displayExpenses() {
     });
 
     updateSummary();
+    updateInsights();
 }
 
 // Add a new expense

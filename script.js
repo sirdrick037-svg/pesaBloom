@@ -4,6 +4,48 @@ const expenseList = document.getElementById("expense-list");
 
 let expenses = JSON.parse(localStorage.getItem("pesaBloomExpenses")) || [];
 
+
+function updateSummary() {
+    const today = new Date().toLocaleDateString();
+
+    // Calculate today's spending
+    const todayExpenses = expenses.filter(function(expense) {
+        return expense.date === today;
+    });
+
+    const todayTotal = todayExpenses.reduce(function(total, expense) {
+        return total + expense.amount;
+    }, 0);
+
+    document.getElementById("today-total").textContent =
+        "KSh " + todayTotal.toFixed(2);
+
+    // Count all transactions
+    document.getElementById("transaction-count").textContent =
+        expenses.length;
+
+    // Calculate spending per category
+    const categoryTotals = {};
+
+    expenses.forEach(function(expense) {
+        categoryTotals[expense.category] =
+            (categoryTotals[expense.category] || 0) + expense.amount;
+    });
+
+    // Find the category with the highest spending
+    let topCategory = "None";
+    let highestAmount = 0;
+
+    for (const category in categoryTotals) {
+        if (categoryTotals[category] > highestAmount) {
+            highestAmount = categoryTotals[category];
+            topCategory = category;
+        }
+    }
+
+    document.getElementById("top-category").textContent = topCategory;
+}
+
 function saveExpenses() {
     localStorage.setItem("pesaBloomExpenses", JSON.stringify(expenses));
 }

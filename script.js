@@ -110,6 +110,17 @@ function updateInsights() {
 function saveExpenses() {
     localStorage.setItem("pesaBloomExpenses", JSON.stringify(expenses));
 }
+// Filter expenses when a date is selected
+dateFilter.addEventListener("change", function() {
+    displayExpenses();
+});
+
+// Clear the date filter
+clearFilter.addEventListener("click", function() {
+    dateFilter.value = "";
+    displayExpenses();
+});
+
 
 function displayExpenses() {
     expenseList.innerHTML = "";

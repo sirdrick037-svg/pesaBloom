@@ -138,7 +138,9 @@ function displayExpenses() {
     const cell = document.createElement("td");
 
     cell.colSpan = 5;
-    cell.textContent = "No expenses recorded yet.";
+    cell.textContent = selectedDate
+    ? "No expenses found for this date."
+    : "No expenses recorded yet.";
 
     row.appendChild(cell);
     expenseList.appendChild(row);

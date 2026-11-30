@@ -132,8 +132,8 @@ function displayExpenses() {
             return `${year}-${month}-${day}` === selectedDate;
         })
         : expenses;
-        
-    if (expenses.length === 0) {
+
+    if (visibleExpenses.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 

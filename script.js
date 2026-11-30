@@ -1,19 +1,42 @@
 
-// Find the expense form in our HTML
 const expenseForm = document.getElementById("expense-form");
+const expenseList = document.getElementById("expense-list");
 
-// Listen for the form to be submitted
 expenseForm.addEventListener("submit", function(event) {
-    // Stop the page from refreshing
     event.preventDefault();
 
-    // Get the values entered by the user
-    const description = document.getElementById("description").value;
-    const amount = document.getElementById("amount").value;
+    const description = document.getElementById("description").value.trim();
+    const amount = Number(document.getElementById("amount").value);
     const category = document.getElementById("category").value;
 
-    // Display the information in the browser console
-    console.log("Expense description:", description);
-    console.log("Expense amount:", amount);
-    console.log("Expense category:", category);
+    // Check that the information is valid
+    if (!description || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a description and a valid amount.");
+        return;
+    }
+
+    // Create a new table row
+    const row = document.createElement("tr");
+
+    const dateCell = document.createElement("td");
+    dateCell.textContent = new Date().toLocaleDateString();
+
+    const descriptionCell = document.createElement("td");
+    descriptionCell.textContent = description;
+
+    const categoryCell = document.createElement("td");
+    categoryCell.textContent = category;
+
+    const amountCell = document.createElement("td");
+    amountCell.textContent = "KSh " + amount.toFixed(2);
+
+    row.append(dateCell, descriptionCell, categoryCell, amountCell);
+
+    // Add the expense to the table
+    expenseList.appendChild(row);
+
+    // Clear the form
+    expenseForm.reset();
+
+    alert("Expense added successfully!");
 });

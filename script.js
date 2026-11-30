@@ -54,16 +54,18 @@ function displayExpenses() {
     expenseList.innerHTML = "";
 
     if (expenses.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-        cell.colSpan = 5;
-        cell.textContent = "No expenses recorded yet.";
+    cell.colSpan = 5;
+    cell.textContent = "No expenses recorded yet.";
 
-        row.appendChild(cell);
-        expenseList.appendChild(row);
-        return;
-    }
+    row.appendChild(cell);
+    expenseList.appendChild(row);
+
+    updateSummary();
+    return;
+}
 
     expenses.forEach(function(expense) {
         const row = document.createElement("tr");
@@ -167,7 +169,6 @@ function displayExpenses() {
 
         expenseList.appendChild(row);
     });
-    updateSummary();
 }
 
 // Add a new expense

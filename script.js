@@ -9,30 +9,67 @@ expenseForm.addEventListener("submit", function(event) {
     const amount = Number(document.getElementById("amount").value);
     const category = document.getElementById("category").value;
 
-    // Check that the information is valid
-    if (!description || !Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a description and a valid amount.");
+    // Validate the information
+    if (!description || !Number.isFinite(amount) || amount <= 0 || !category) {
+        alert("Please enter valid expense details.");
         return;
+    }
+
+    // Remove the placeholder message when adding the first expense
+    const placeholder = expenseList.querySelector('td[colspan="5"]');
+    if (placeholder) {
+        placeholder.parentElement.remove();
     }
 
     // Create a new table row
     const row = document.createElement("tr");
 
-    const dateCell = document.createElement("td");
-    dateCell.textContent = new Date().toLocaleDateString();
-
+    // Column 1: Description
     const descriptionCell = document.createElement("td");
     descriptionCell.textContent = description;
 
+    // Column 2: Category
     const categoryCell = document.createElement("td");
     categoryCell.textContent = category;
 
+    // Column 3: Date
+    const dateCell = document.createElement("td");
+    dateCell.textContent = new Date().toLocaleDateString();
+
+    // Column 4: Amount
     const amountCell = document.createElement("td");
     amountCell.textContent = "KSh " + amount.toFixed(2);
 
-    row.append(dateCell, descriptionCell, categoryCell, amountCell);
+    // Column 5: Action
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.type = "button";
 
-    // Add the expense to the table
+    deleteButton.addEventListener("click", function() {
+        row.remove();
+
+        if (expenseList.children.length === 0) {
+            const emptyRow = document.createElement("tr");
+            const emptyCell = document.createElement("td");
+            emptyCell.colSpan = 5;
+            emptyCell.textContent = "No expenses recorded yet.";
+            emptyRow.appendChild(emptyCell);
+            expenseList.appendChild(emptyRow);
+        }
+    });
+
+    actionCell.appendChild(deleteButton);
+
+    // Add all five columns in the correct order
+    row.append(
+        descriptionCell,
+        categoryCell,
+        dateCell,
+        amountCell,
+        actionCell
+    );
+
     expenseList.appendChild(row);
 
     // Clear the form

@@ -603,3 +603,35 @@ td[colspan="5"] {
 .filter-container button:hover {
     background-color: #d5ecdf;
 }
+
+/* Monthly Budget */
+.budget-card {
+    margin-top: 25px;
+}
+
+.budget-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 450px;
+    margin-top: 20px;
+}
+
+.budget-card input {
+    padding: 12px;
+    border: 1px solid #dce5e2;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+#budget-status {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e8f5ef;
+    border-radius: 10px;
+    color: #247a55;
+}
+
+#budget-status p {
+    margin: 0;
+}

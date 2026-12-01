@@ -52,6 +52,46 @@ function updateSummary() {
     document.getElementById("top-category").textContent = topCategory;
 }
 
+function updateBudget() {
+    const today = new Date();
+
+    const currentMonth = today.getMonth();
+    const currentYear = today.getFullYear();
+
+    const monthlyExpenses = expenses.filter(function(expense) {
+        const parts = expense.date.split("/");
+
+        const expenseDate = new Date(
+            Number(parts[2]),
+            Number(parts[0]) - 1,
+            Number(parts[1])
+        );
+
+        return (
+            expenseDate.getMonth() === currentMonth &&
+            expenseDate.getFullYear() === currentYear
+        );
+    });
+
+    const totalSpent = monthlyExpenses.reduce(function(total, expense) {
+        return total + expense.amount;
+    }, 0);
+
+    const remaining = monthlyBudget - totalSpent;
+
+    if (monthlyBudget === 0) {
+        budgetStatus.textContent = "Please set your monthly budget.";
+        return;
+    }
+
+    budgetStatus.innerHTML = `
+        <p>Monthly Budget: KSh ${monthlyBudget.toFixed(2)}</p>
+        <p>Total Spent: KSh ${totalSpent.toFixed(2)}</p>
+        <p>Remaining: KSh ${remaining.toFixed(2)}</p>
+    `;
+}
+
+
 function updateInsights() {
     const breakdown = document.getElementById("category-breakdown");
 

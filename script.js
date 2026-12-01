@@ -202,6 +202,7 @@ function displayExpenses() {
 
     updateSummary();
     updateInsights();
+    updateBudget();
     return;
 }
 
@@ -342,6 +343,27 @@ expenseForm.addEventListener("submit", function(event) {
     expenseForm.reset();
 
     alert("Expense saved successfully!");
+});
+// Save the monthly budget
+budgetForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const newBudget = Number(budgetAmountInput.value);
+
+    if (!Number.isFinite(newBudget) || newBudget <= 0) {
+        alert("Please enter a valid budget amount.");
+        return;
+    }
+
+    monthlyBudget = newBudget;
+
+    localStorage.setItem("pesaBloomBudget", monthlyBudget);
+
+    updateBudget();
+
+    budgetForm.reset();
+
+    alert("Monthly budget saved successfully!");
 });
 
 // Load saved expenses when the app opens

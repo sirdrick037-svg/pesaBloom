@@ -8,6 +8,7 @@ const budgetAmountInput = document.getElementById("budget-amount");
 const budgetStatus = document.getElementById("budget-status");
 
 let expenses = JSON.parse(localStorage.getItem("pesaBloomExpenses")) || [];
+let monthlyBudget = JSON.parse(localStorage.getItem("pesaBloomBudget")) || 0;
 
 
 function updateSummary() {

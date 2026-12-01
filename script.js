@@ -78,6 +78,11 @@ function updateBudget() {
     }, 0);
 
     const remaining = monthlyBudget - totalSpent;
+    const percentage = (totalSpent / monthlyBudget) * 100;
+
+const progressFill = document.getElementById("budget-progress-fill");
+
+progressFill.style.width = Math.min(percentage, 100) + "%";
 
     if (monthlyBudget === 0) {
         budgetStatus.textContent = "Please set your monthly budget.";

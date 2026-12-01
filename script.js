@@ -310,6 +310,7 @@ function displayExpenses() {
 
     updateSummary();
     updateInsights();
+    updateBudget();
 }
 
 // Add a new expense

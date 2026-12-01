@@ -368,3 +368,4 @@ budgetForm.addEventListener("submit", function(event) {
 
 // Load saved expenses when the app opens
 displayExpenses();
+updateBudget();

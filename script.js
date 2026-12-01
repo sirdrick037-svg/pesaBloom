@@ -52,6 +52,7 @@ function updateSummary() {
     document.getElementById("top-category").textContent = topCategory;
 }
 
+
 function updateBudget() {
     const today = new Date();
 
@@ -77,23 +78,34 @@ function updateBudget() {
         return total + expense.amount;
     }, 0);
 
-    const remaining = monthlyBudget - totalSpent;
-    const percentage = (totalSpent / monthlyBudget) * 100;
-
-const progressFill = document.getElementById("budget-progress-fill");
-
-progressFill.style.width = Math.min(percentage, 100) + "%";
-
-    if (monthlyBudget === 0) {
-        budgetStatus.textContent = "Please set your monthly budget.";
+    if (monthlyBudget <= 0) {
+        budgetStatus.innerHTML = `
+            <p>Please set your monthly budget.</p>
+            <div class="budget-progress-track">
+                <div id="budget-progress-fill"></div>
+            </div>
+        `;
         return;
     }
+
+    const remaining = monthlyBudget - totalSpent;
+    const percentage = (totalSpent / monthlyBudget) * 100;
 
     budgetStatus.innerHTML = `
         <p>Monthly Budget: KSh ${monthlyBudget.toFixed(2)}</p>
         <p>Total Spent: KSh ${totalSpent.toFixed(2)}</p>
         <p>Remaining: KSh ${remaining.toFixed(2)}</p>
+
+        ${remaining < 0 ? "<p>You have exceeded your budget!</p>" : ""}
+        
+        <div class="budget-progress-track">
+            <div id="budget-progress-fill"></div>
+        </div>
     `;
+
+    const progressFill = document.getElementById("budget-progress-fill");
+
+    progressFill.style.width = Math.min(percentage, 100) + "%";
 }
 
 

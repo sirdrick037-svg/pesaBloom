@@ -187,10 +187,15 @@ clearFilter.addEventListener("click", function() {
 function displayExpenses() {
     expenseList.innerHTML = "";
 
-    const selectedDate = dateFilter.value;
+    
+const selectedDate = dateFilter.value;
+const searchTerm = expenseSearch.value.toLowerCase().trim();
 
-    const visibleExpenses = selectedDate
-    ? expenses.filter(function(expense) {
+const visibleExpenses = expenses.filter(function(expense) {
+    // Check the selected date
+    let matchesDate = true;
+
+    if (selectedDate) {
         const parts = expense.date.split("/");
         const expenseDate = new Date(
             Number(parts[2]),
@@ -202,9 +207,17 @@ function displayExpenses() {
         const month = String(expenseDate.getMonth() + 1).padStart(2, "0");
         const day = String(expenseDate.getDate()).padStart(2, "0");
 
-        return `${year}-${month}-${day}` === selectedDate;
-    })
-    : expenses;
+        matchesDate = `${year}-${month}-${day}` === selectedDate;
+    }
+
+    // Check the description and category
+    const matchesSearch =
+        expense.description.toLowerCase().includes(searchTerm) ||
+        expense.category.toLowerCase().includes(searchTerm);
+
+    return matchesDate && matchesSearch;
+});
+
 
     if (visibleExpenses.length === 0) {
     const row = document.createElement("tr");

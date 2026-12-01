@@ -3,6 +3,9 @@ const expenseForm = document.getElementById("expense-form");
 const expenseList = document.getElementById("expense-list");
 const dateFilter = document.getElementById("date-filter");
 const clearFilter = document.getElementById("clear-filter");
+const budgetForm = document.getElementById("budget-form");
+const budgetAmountInput = document.getElementById("budget-amount");
+const budgetStatus = document.getElementById("budget-status");
 
 let expenses = JSON.parse(localStorage.getItem("pesaBloomExpenses")) || [];
 

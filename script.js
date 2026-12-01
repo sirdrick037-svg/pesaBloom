@@ -176,10 +176,15 @@ function saveExpenses() {
 dateFilter.addEventListener("change", function() {
     displayExpenses();
 });
+// Search expenses as the user types
+expenseSearch.addEventListener("input", function() {
+    displayExpenses();
+});
 
 // Clear the date filter
 clearFilter.addEventListener("click", function() {
     dateFilter.value = "";
+    expenseSearch.value = "";
     displayExpenses();
 });
 

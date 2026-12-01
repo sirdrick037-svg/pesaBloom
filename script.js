@@ -6,6 +6,7 @@ const clearFilter = document.getElementById("clear-filter");
 const budgetForm = document.getElementById("budget-form");
 const budgetAmountInput = document.getElementById("budget-amount");
 const budgetStatus = document.getElementById("budget-status");
+const expenseSearch = document.getElementById("expense-search");
 
 let expenses = JSON.parse(localStorage.getItem("pesaBloomExpenses")) || [];
 let monthlyBudget = JSON.parse(localStorage.getItem("pesaBloomBudget")) || 0;
